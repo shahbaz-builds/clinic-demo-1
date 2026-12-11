@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Smile Dental Clinic  & Implant Studio | Dr. Ananya Verma</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- PRO AGENCY SECRET #1: Custom Google Fonts Pairing (Editorial Serif + Clean Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            serif: ['"DM Serif Display"', 'serif'],
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#FAF9F6] text-slate-900 font-sans scroll-smooth pb-20 md:pb-0">
+
+  <!-- TOP INFO STRIP (Real Clinic Detail) -->
+  <div class="bg-teal-950 text-teal-100 text-xs py-2 px-5 md:px-16 flex flex-wrap items-center justify-between gap-2">
+    <p>📍 Hospital Chowk, Motihari • Mon–Sat: 10 AM – 8 PM</p>
+    <p class="font-semibold text-amber-300">⭐ 4.9/5 on Google (420+ Verified Patients)</p>
+  </div>
+
+  <!-- 1. CLEAN AGENCY NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur border-b border-slate-200 px-5 md:px-16 py-4 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="w-9 h-9 rounded-xl bg-teal-800 text-white flex items-center justify-center font-serif text-xl">S</span>
+      <div>
+        <p class="font-extrabold text-base leading-none tracking-tight text-slate-900">Smile Dental Clinic </p>
+        <p class="text-[11px] text-slate-500 mt-0.5">Implant & Smile Studio</p>
+      </div>
+    </a>
+
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
+      <a href="#treatments" class="hover:text-teal-800 transition">Treatments</a>
+      <a href="#doctor" class="hover:text-teal-800 transition">Meet Doctor</a>
+      <a href="#reviews" class="hover:text-teal-800 transition">Patient Stories</a>
+      <a href="#faq" class="hover:text-teal-800 transition">FAQs</a>
+    </div>
+
+    <a href="#book" class="whitespace-nowrap bg-teal-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-teal-900 transition shadow-sm">
+      Book Visit
+    </a>
+  </nav>
+
+  <!-- 2. SPLIT EDITORIAL HERO SECTION (Not a generic centered AI hero) -->
+  <section class="px-5 md:px-16 py-12 md:py-20 max-w-7xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-7">
+        <span class="inline-flex items-center gap-2 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full">
+          <span class="w-2 h-2 rounded-full bg-teal-600"></span> Painless Digital Dentistry • ISO Sterilized
+        </span>
+
+        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-900 mt-5 leading-[1.12]">
+          Gentle dental care designed for <span class="text-teal-800 italic">zero anxiety.</span>
+        </h1>
+
+        <p class="text-slate-600 mt-5 text-base md:text-lg max-w-xl leading-relaxed">
+          From single-sitting painless root canals to invisible aligners and permanent implants — transparent pricing and modern digital X-rays under one roof.
+        </p>
+
+        <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
+          <a href="#book" class="text-center bg-teal-800 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-teal-900 transition shadow-md">
+            Pick Your Appointment Slot →
+          </a>
+          <a href="#treatments" class="text-center bg-white border border-slate-300 text-slate-800 font-semibold px-7 py-3.5 rounded-xl hover:border-teal-800 transition">
+            Check Treatment Fees
+          </a>
+        </div>
+
+        <!-- Quick Trust Numbers -->
+        <div class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-teal-900">12+ Yrs</p>
+            <p class="text-xs text-slate-500 mt-0.5">Clinical Experience</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-teal-900">8,500+</p>
+            <p class="text-xs text-slate-500 mt-0.5">Smiles Restored</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl text-teal-900">₹300</p>
+            <p class="text-xs text-slate-500 mt-0.5">Consultation Fee</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Visual Card -->
+      <div class="lg:col-span-5 relative">
+        <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
+          <img
+            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
+            alt="Modern Dental Clinic Interior"
+            onerror="this.style.display='none'"
+            class="w-full h-72 sm:h-96 object-cover"
+          />
+          <div class="p-5 flex items-center justify-between bg-white">
+            <div>
+              <p class="text-xs text-slate-500 font-medium">Next Available Today</p>
+              <p class="text-sm font-bold text-slate-900 mt-0.5">Evening Slots: 5:00 PM – 8:00 PM</p>
+            </div>
+            <a href="#book" class="text-xs font-bold text-teal-800 bg-teal-50 px-3.5 py-2 rounded-lg hover:bg-teal-100">
+              Reserve →
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE TREATMENT TABS (PRO AGENCY SECRET #2) -->
+  <section id="treatments" class="px-5 md:px-16 py-16 bg-white border-y border-slate-200">
+    <div class="max-w-6xl mx-auto">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-widest text-teal-700">Transparent Care</p>
+          <h2 class="font-serif text-3xl md:text-4xl text-slate-900 mt-2">Treatments & Starting Fees</h2>
+        </div>
+
+        <!-- Category Tabs -->
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterTreatments('general', this)" class="tab-btn bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+            General & Pain Relief
+          </button>
+          <button onclick="filterTreatments('cosmetic', this)" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+            Braces & Whitening
+          </button>
+          <button onclick="filterTreatments('implants', this)" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
+            Implants & Surgery
+          </button>
+        </div>
+      </div>
+
+      <!-- Treatment Cards Container (Updated dynamically by JavaScript) -->
+      <div id="treatmentGrid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
+    </div>
+  </section>
+
+  <!-- 4. DOCTOR CREDENTIALS & HYGIENE BENTO GRID -->
+  <section id="doctor" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+      <!-- Doctor Bio Card -->
+      <div class="md:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-center">
+        <img
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80"
+          alt="Dr. Ananya Verma"
+          onerror="this.style.display='none'"
+          class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover shrink-0 border border-slate-200"
+        />
+        <div>
+          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Chief Dentist</span>
+          <h3 class="font-serif text-2xl sm:text-3xl text-slate-900 mt-1">Dr. Ananya Verma</h3>
+          <p class="text-xs font-semibold text-slate-500 mt-1">BDS, MDS (Endodontics) • Reg. No. A-14829</p>
+          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
+            Ex-Senior Resident at AIIMS. Specializes in microscopic single-sitting root canals and anxiety-free treatments for kids and seniors.
+          </p>
+        </div>
+      </div>
+
+      <!-- Clinic Hygiene Standard Card -->
+      <div class="md:col-span-5 bg-teal-950 text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
+        <div>
+          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Zero-Infection Promise</span>
+          <h3 class="font-serif text-2xl mt-2">4-Step Autoclave Sterilization</h3>
+          <p class="text-sm text-teal-100/80 mt-3 leading-relaxed">
+            Har patient ke liye sealed sterilized pouches aur fresh disposable kits open ki jaati hain — bilkul hospital-grade hygiene.
+          </p>
+        </div>
+        <div class="mt-6 flex flex-wrap gap-2 text-xs">
+          <span class="bg-teal-900 border border-teal-700 px-3 py-1 rounded-full">Digital RVG X-Ray</span>
+          <span class="bg-teal-900 border border-teal-700 px-3 py-1 rounded-full">Zero-Wait Slots</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. INTERACTIVE DATE & TIME SLOT BOOKING (PRO AGENCY SECRET #3) -->
+  <section id="book" class="px-5 md:px-16 py-16 bg-teal-50/70 border-y border-teal-100">
+    <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
+      <div class="text-center">
+        <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Instant Confirmation</span>
+        <h2 class="font-serif text-3xl sm:text-4xl text-slate-900 mt-2">Book Your Clinic Slot</h2>
+        <p class="text-sm text-slate-500 mt-2">Date aur time slot chuno — WhatsApp par turant appointment slip confirm ho jaayegi.</p>
+      </div>
+
+      <form id="bookingForm" class="mt-8 space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Patient Full Name</label>
+            <input id="patientName" type="text" required placeholder="e.g. Rahul Kumar"
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Preferred Date</label>
+            <input id="visitDate" type="date" required
+              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none" />
+          </div>
+        </div>
+
+        <!-- Visual Time Slot Selector -->
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-2">Select Time Slot</label>
+          <div id="slotContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+            <button type="button" onclick="selectSlot(this, '10:30 AM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">10:30 AM</button>
+            <button type="button" onclick="selectSlot(this, '12:00 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">12:00 PM</button>
+            <button type="button" onclick="selectSlot(this, '04:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">04:30 PM</button>
+            <button type="button" onclick="selectSlot(this, '05:30 PM')" class="slot-btn border-2 border-teal-800 bg-teal-800 text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition">05:30 PM</button>
+            <button type="button" onclick="selectSlot(this, '06:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">06:30 PM</button>
+            <button type="button" onclick="selectSlot(this, '07:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">07:30 PM</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Dental Concern</label>
+          <select id="patientConcern"
+            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none">
+            <option value="Tooth Pain / Root Canal">Tooth Pain / Root Canal</option>
+            <option value="Scaling & Teeth Cleaning">Scaling & Teeth Cleaning</option>
+            <option value="Braces / Clear Aligners">Braces / Clear Aligners</option>
+            <option value="Dental Implant / Crown">Dental Implant / Crown</option>
+            <option value="General Checkup">General Checkup (₹300)</option>
+          </select>
+        </div>
+
+        <button type="submit"
+          class="w-full bg-teal-800 text-white font-bold py-4 rounded-xl hover:bg-teal-900 transition shadow-md text-sm sm:text-base">
+          Confirm Slot on WhatsApp →
+        </button>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. VERIFIED GOOGLE REVIEWS -->
+  <section id="reviews" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
+    <h2 class="font-serif text-3xl md:text-4xl text-center text-slate-900">What Our Patients Say</h2>
+    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <p class="text-amber-500 text-sm">★★★★★</p>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"Mera root canal bilkul painless raha. Dr. Ananya har step pehle explain karti hain, aur waiting time zero tha."</p>
+        <p class="text-xs font-bold text-slate-900 mt-4">— Priya Sinha • Google Review</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <p class="text-amber-500 text-sm">★★★★★</p>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"Clinic bahut clean aur modern hai. Mere papa ka implant smooth raha aur fees pehle hi clear bata di gayi thi."</p>
+        <p class="text-xs font-bold text-slate-900 mt-4">— Amitabh Jha • Google Review</p>
+      </div>
+      <div class="bg-white border border-slate-200 rounded-2xl p-6">
+        <p class="text-amber-500 text-sm">★★★★★</p>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"WhatsApp par slot book kiya tha aur exact 5:30 PM par number aa gaya. Kids ke liye bhi kaafi friendly staff hai."</p>
+        <p class="text-xs font-bold text-slate-900 mt-4">— Neha Agarwal • Google Review</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. INTERACTIVE FAQ ACCORDION -->
+  <section id="faq" class="px-5 md:px-16 py-16 bg-white border-t border-slate-200">
+    <div class="max-w-3xl mx-auto">
+      <h2 class="font-serif text-3xl text-center text-slate-900">Common Questions</h2>
+      <div class="mt-8 space-y-3">
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
+            <span>Kya Root Canal mein dard hota hai?</span>
+            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
+            Bilkul nahi. Hum digital anesthesia aur rotary endodontics use karte hain, jisse 90% cases single sitting mein painless complete ho jaate hain.
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
+            <span>Consultation fees kitni hai aur kya X-ray included hai?</span>
+            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
+            First checkup aur treatment plan ₹300 hai. Agar digital RVG X-ray zaroori ho toh woh ₹200 extra hota hai, aur sabhi charges kaam shuru karne se pehle bataye jaate hain.
+          </div>
+        </div>
+
+        <div class="border border-slate-200 rounded-2xl overflow-hidden">
+          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
+            <span>Kya EMI ya UPI payment available hai?</span>
+            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
+          </button>
+          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
+            Haan, sabhi UPI apps, cards aur braces/implants ke liye 0% monthly EMI options available hain.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-slate-950 text-slate-400 text-center py-8 px-5 text-xs">
+    <p class="text-white font-semibold">Smile Dental Clinic  & Implant Studio</p>
+    <p class="mt-1">Hospital Chowk, Motihari • Mon–Sat: 10 AM – 8 PM</p>
+    <p class="mt-3 text-slate-500">© 2026 Demo Website Crafted by Shahbaz.</p>
+  </footer>
+
+  <!-- PRO AGENCY SECRET #4: MOBILE STICKY BOTTOM BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 px-4 py-3 flex gap-3 shadow-2xl">
+    <a href="tel:+917781897778" class="flex-1 text-center border border-teal-800 text-teal-800 font-bold text-xs py-3 rounded-xl">
+      📞 Call Clinic
+    </a>
+    <a href="#book" class="flex-1 text-center bg-teal-800 text-white font-bold text-xs py-3 rounded-xl">
+      📅 Book Slot
+    </a>
+  </div>
+
+  <!-- JAVASCRIPT: TABS + SLOT PICKER + FAQ + WHATSAPP -->
+  <script>
+    // APNA WHATSAPP NUMBER YAHAN DAALO (91 + 10-digit number)
+    const clinicPhone = "917781897778";
+    let selectedSlot = "05:30 PM";
+
+    // Default date = Tomorrow
+    const dateInput = document.getElementById("visitDate");
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    const yyyyMmDd = tomorrow.toISOString().split("T")[0];
+    dateInput.min = new Date().toISOString().split("T")[0];
+    dateInput.value = yyyyMmDd;
+
+    // 1. Treatment Data & Dynamic Tabs
+    const treatmentsData = {
+      general: [
+        { name: "Painless Root Canal", price: "₹3,500", time: "Single Sitting (45 min)", desc: "Rotary digital RCT to save infected teeth without pain." },
+        { name: "Ultrasonic Scaling & Polish", price: "₹999", time: "30 mins", desc: "Removes plaque, tartar, and coffee/tea stains safely." },
+        { name: "Tooth-Colored Filling", price: "₹800", time: "25 mins", desc: "Natural composite restoration that matches your exact tooth shade." },
+        { name: "Kids Dental Checkup", price: "₹500", time: "20 mins", desc: "Gentle cavity check and fluoride care for children." }
+      ],
+      cosmetic: [
+        { name: "Invisible Clear Aligners", price: "₹35,000", time: "0% EMI Available", desc: "Removable, transparent aligners with 3D smile preview." },
+        { name: "Laser Teeth Whitening", price: "₹4,500", time: "45 mins", desc: "Up to 4 shades brighter smile in a single clinic visit." },
+        { name: "Ceramic / Metal Braces", price: "₹18,000", time: "Monthly Visits", desc: "Precision alignment for teens and adults." }
+      ],
+      implants: [
+        { name: "Titanium Dental Implant", price: "₹22,000", time: "Lifetime Warranty", desc: "Permanent natural-looking tooth replacement with Swiss implants." },
+        { name: "Zirconia Crown / Cap", price: "₹4,500", time: "Metal-Free", desc: "Ultra-strong, natural translucent caps with 10-year warranty." },
+        { name: "Wisdom Tooth Removal", price: "₹2,500", time: "Micro-Surgical", desc: "Quick, low-swelling extraction under local anesthesia." }
+      ]
+    };
+
+    function renderTreatments(category) {
+      const grid = document.getElementById("treatmentGrid");
+      grid.innerHTML = treatmentsData[category].map(item => `
+        <div class="p-6 rounded-2xl border border-slate-200 bg-[#FAF9F6] hover:border-teal-700 transition flex flex-col justify-between">
+          <div>
+            <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">${item.time}</span>
+            <h3 class="text-lg font-bold text-slate-900 mt-3">${item.name}</h3>
+            <p class="text-sm text-slate-600 mt-2">${item.desc}</p>
+          </div>
+          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
+            <p class="text-xs text-slate-500">Starts at <span class="text-base font-extrabold text-slate-900 ml-1">${item.price}</span></p>
+            <a href="#book" class="text-xs font-bold text-teal-800 hover:underline">Book →</a>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function filterTreatments(category, btn) {
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.className = "tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
+      });
+      btn.className = "tab-btn bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
+      renderTreatments(category);
+    }
+
+    // Initial load
+    renderTreatments("general");
+
+    // 2. Time Slot Picker Logic
+    function selectSlot(clickedBtn, timeText) {
+      selectedSlot = timeText;
+      document.querySelectorAll(".slot-btn").forEach(btn => {
+        btn.className = "slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition";
+      });
+      clickedBtn.className = "slot-btn border-2 border-teal-800 bg-teal-800 text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition";
+    }
+
+    // 3. FAQ Accordion Logic
+    function toggleFaq(btn) {
+      const answer = btn.nextElementSibling;
+      const icon = btn.querySelector(".faq-icon");
+      const isHidden = answer.classList.contains("hidden");
+      answer.classList.toggle("hidden");
+      icon.textContent = isHidden ? "−" : "+";
+    }
+
+   // 4. Google Sheets Auto-Save + WhatsApp Confirmation
+    const sheetURL = "https://script.google.com/macros/s/AKfycbzLOt_Q-yHyBiks4fOT-jovFcy1vMkRhh6lFBKi1jQjpvR6qCmDsayZiLqLkxgJs2KP/exec";
+
+    document.getElementById("bookingForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const name = document.getElementById("patientName").value.trim();
+      const date = document.getElementById("visitDate").value;
+      const concern = document.getElementById("patientConcern").value;
+      const submitBtn = this.querySelector('button[type="submit"]');
+
+      // 1) Lead ko automatically Google Sheet mein save karo
+      const leadData = new URLSearchParams({
+        name: name,
+        date: date,
+        slot: selectedSlot,
+        concern: concern
+      });
+
+      fetch(`${sheetURL}?${leadData.toString()}`, { mode: "no-cors" });
+
+      // 2) Button par confirmation dikhao aur WhatsApp kholo
+      submitBtn.textContent = "✅ Slot Saved! Opening WhatsApp...";
+      const msg = `Namaste Smile Dental Clinic! Mujhe appointment book karna hai:\n• Patient: ${name}\n• Date: ${date}\n• Time Slot: ${selectedSlot}\n• Concern: ${concern}`;
+      window.open(`https://wa.me/${clinicPhone}?text=${encodeURIComponent(msg)}`, "_blank");
+
+      setTimeout(() => {
+        submitBtn.textContent = "Confirm Slot on WhatsApp →";
+        document.getElementById("bookingForm").reset();
+        dateInput.value = yyyyMmDd;
+      }, 2500);
+    });
+  </script>
+
+
+<!-- 8. REAL GEMINI AI RECEPTIONIST WIDGET -->
+  <div class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50">
+    <!-- Chat Window -->
+    <div id="clinicAiBox" class="hidden mb-3 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="bg-teal-950 text-white px-4 py-3.5 flex items-center justify-between">
+        <div>
+          <p class="text-sm font-bold flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Smile Dental AI Desk
+          </p>
+          <p class="text-[11px] text-teal-200">24/7 Instant Patient Assistant</p>
+        </div>
+        <button type="button" onclick="toggleClinicChat()" class="text-teal-200 hover:text-white text-lg leading-none">✕</button>
+      </div>
+
+      <div id="clinicChatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#FAF9F6]">
+        <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
+          Namaste! Main Smile Dental Clinic ki AI Receptionist hoon. Treatment fees, timings, painless root canal ya appointment ke baare mein kuch bhi poochiye!
+        </div>
+      </div>
+
+      <!-- Quick Questions -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendClinicQuestion('Root canal ka kharcha kitna hai?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">RCT Fees?</button>
+        <button type="button" onclick="sendClinicQuestion('Clinic kab khula rehta hai?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">Timings?</button>
+        <button type="button" onclick="sendClinicQuestion('Kya braces par EMI milegi?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">EMI Options?</button>
+      </div>
+
+      <form id="clinicChatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2">
+        <input id="clinicChatInput" type="text" placeholder="Apna sawal likhein..."
+          class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-teal-700 focus:bg-white" />
+        <button id="clinicSendBtn" type="submit" class="bg-teal-800 text-white font-bold text-xs px-4 py-2 rounded-xl hover:bg-teal-900 transition">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <!-- Floating Toggle Button -->
+    <button type="button" onclick="toggleClinicChat()"
+      class="ml-auto flex items-center gap-2 bg-teal-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl hover:bg-teal-900 transition border border-teal-700">
+      <span>💬</span> Ask AI Receptionist
+    </button>
+  </div>
+
+  <script>
+    function toggleClinicChat() {
+      document.getElementById("clinicAiBox").classList.toggle("hidden");
+    }
+
+    function appendClinicMsg(text, isUser) {
+      const box = document.getElementById("clinicChatMessages");
+      const div = document.createElement("div");
+      div.className = isUser
+        ? "bg-teal-800 text-white font-medium p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
+        : "bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none mr-6 shadow-sm leading-relaxed";
+      div.textContent = text;
+      box.appendChild(div);
+      box.scrollTop = box.scrollHeight;
+      return div;
+    }
+
+    async function sendClinicQuestion(questionText) {
+      const text = questionText.trim();
+      if (!text) return;
+
+      const sendBtn = document.getElementById("clinicSendBtn");
+      appendClinicMsg(text, true);
+
+      const loadingBubble = appendClinicMsg("Typing...", false);
+      sendBtn.disabled = true;
+      sendBtn.textContent = "...";
+
+      try {
+        const res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ message: text })
+        });
+        const data = await res.json();
+
+        if (!res.ok) {
+          loadingBubble.textContent = data.error || "Abhi AI server connect nahi hua. Kripya Book Slot form se appointment book karein.";
+        } else {
+          loadingBubble.textContent = data.reply;
+        }
+      } catch (err) {
+        loadingBubble.textContent = "Network error — live Vercel link par try karein ya WhatsApp slot book karein.";
+      } finally {
+        sendBtn.disabled = false;
+        sendBtn.textContent = "Send";
+        const box = document.getElementById("clinicChatMessages");
+        box.scrollTop = box.scrollHeight;
+      }
+    }
+
+    document.getElementById("clinicChatForm").addEventListener("submit", function (e) {
+      e.preventDefault();
+      const input = document.getElementById("clinicChatInput");
+      const q = input.value.trim();
+      if (!q) return;
+      input.value = "";
+      sendClinicQuestion(q);
+    });
+  </script>
+</body>
+</html>
