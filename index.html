@@ -1,118 +1,253 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Smile Dental Clinic  & Implant Studio | Dr. Ananya Verma</title>
+  <title>Smile Dental & Implant Studio | Modern Painless Dentistry</title>
   <script src="https://cdn.tailwindcss.com"></script>
 
-  <!-- PRO AGENCY SECRET #1: Custom Google Fonts Pairing (Editorial Serif + Clean Sans) -->
+  <!-- Crisp Apple / Clinical Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
   <script>
     tailwind.config = {
       theme: {
         extend: {
+          colors: {
+            iosBg: '#F5F5F7',
+            iosCard: '#FFFFFF',
+            iosInk: '#1D1D1F',
+            iosSub: '#6E6E73',
+            iosBlue: '#0071E3',
+            iosBlueHover: '#0077ED',
+            iosBorder: 'rgba(0, 0, 0, 0.08)',
+          },
           fontFamily: {
-            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-            serif: ['"DM Serif Display"', 'serif'],
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
           }
         }
       }
     }
   </script>
+
+  <style>
+    :root {
+      --ios-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      background-color: #F5F5F7;
+      color: #1D1D1F;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+      overflow-x: hidden;
+    }
+
+    /* Apple-style Frosted Translucent Navigation Bar */
+    .ios-nav {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: saturate(180%) blur(20px);
+      -webkit-backdrop-filter: saturate(180%) blur(20px);
+      border-bottom: 1px solid rgba(0, 0, 0, 0.06);
+    }
+
+    /* Clean Tactile iOS Surface */
+    .ios-surface {
+      background: #FFFFFF;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.03), 0 1px 2px rgba(0, 0, 0, 0.02);
+      transition: transform 0.35s var(--ios-spring), box-shadow 0.35s var(--ios-spring);
+    }
+
+    .ios-surface-hover:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.06), 0 2px 6px rgba(0, 0, 0, 0.03);
+    }
+
+    /* Tactile iOS Press Feedback */
+    .ios-press {
+      transition: transform 0.2s var(--ios-spring), background-color 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+    }
+    .ios-press:active {
+      transform: scale(0.97);
+    }
+
+    /* Sliding Segmented Control Pill */
+    #tabIndicator {
+      transition: transform 0.38s var(--ios-spring), width 0.38s var(--ios-spring);
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04);
+    }
+
+    /* Smooth Tab Content Fade */
+    @keyframes tabFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .tab-animate {
+      animation: tabFadeIn 0.32s var(--ios-spring) forwards;
+    }
+
+    /* GPU-Optimized Scroll Reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(18px);
+      transition: opacity 0.65s var(--ios-spring), transform 0.65s var(--ios-spring);
+      will-change: opacity, transform;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Butter-Smooth CSS Grid Accordion */
+    .faq-body {
+      display: grid;
+      grid-template-rows: 0fr;
+      transition: grid-template-rows 0.36s var(--ios-spring);
+    }
+    .faq-item.open .faq-body {
+      grid-template-rows: 1fr;
+    }
+    .faq-inner {
+      overflow: hidden;
+    }
+    .faq-chevron {
+      transition: transform 0.32s var(--ios-spring);
+    }
+    .faq-item.open .faq-chevron {
+      transform: rotate(180deg);
+    }
+
+    /* Smooth iMessage AI Drawer Animation */
+    #clinicAiBox {
+      transform-origin: bottom right;
+      transition: opacity 0.28s var(--ios-spring), transform 0.34s var(--ios-spring), visibility 0.28s;
+    }
+    #clinicAiBox.chat-closed {
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #clinicAiBox.chat-open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      visibility: visible;
+      pointer-events: auto;
+    }
+  </style>
 </head>
-<body class="bg-[#FAF9F6] text-slate-900 font-sans scroll-smooth pb-20 md:pb-0">
+<body class="font-sans antialiased pb-24 md:pb-0 selection:bg-blue-100 selection:text-iosBlue">
 
-  <!-- TOP INFO STRIP (Real Clinic Detail) -->
-  <div class="bg-teal-950 text-teal-100 text-xs py-2 px-5 md:px-16 flex flex-wrap items-center justify-between gap-2">
-    <p>📍 Hospital Chowk, Motihari • Mon–Sat: 10 AM – 8 PM</p>
-    <p class="font-semibold text-amber-300">⭐ 4.9/5 on Google (420+ Verified Patients)</p>
-  </div>
-
-  <!-- 1. CLEAN AGENCY NAVBAR -->
-  <nav class="sticky top-0 z-40 bg-[#FAF9F6]/90 backdrop-blur border-b border-slate-200 px-5 md:px-16 py-4 flex items-center justify-between">
-    <a href="#" class="flex items-center gap-2.5">
-      <span class="w-9 h-9 rounded-xl bg-teal-800 text-white flex items-center justify-center font-serif text-xl">S</span>
-      <div>
-        <p class="font-extrabold text-base leading-none tracking-tight text-slate-900">Smile Dental Clinic </p>
-        <p class="text-[11px] text-slate-500 mt-0.5">Implant & Smile Studio</p>
-      </div>
-    </a>
-
-    <div class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-600">
-      <a href="#treatments" class="hover:text-teal-800 transition">Treatments</a>
-      <a href="#doctor" class="hover:text-teal-800 transition">Meet Doctor</a>
-      <a href="#reviews" class="hover:text-teal-800 transition">Patient Stories</a>
-      <a href="#faq" class="hover:text-teal-800 transition">FAQs</a>
-    </div>
-
-    <a href="#book" class="whitespace-nowrap bg-teal-800 text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full hover:bg-teal-900 transition shadow-sm">
-      Book Visit
-    </a>
-  </nav>
-
-  <!-- 2. SPLIT EDITORIAL HERO SECTION (Not a generic centered AI hero) -->
-  <section class="px-5 md:px-16 py-12 md:py-20 max-w-7xl mx-auto">
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <!-- Left Copy -->
-      <div class="lg:col-span-7">
-        <span class="inline-flex items-center gap-2 text-xs font-semibold text-teal-800 bg-teal-50 border border-teal-200 px-3.5 py-1.5 rounded-full">
-          <span class="w-2 h-2 rounded-full bg-teal-600"></span> Painless Digital Dentistry • ISO Sterilized
+  <!-- 1. FROSTED iOS CLINICAL NAVBAR -->
+  <header class="sticky top-0 z-40 ios-nav">
+    <div class="max-w-6xl mx-auto px-5 md:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <span class="w-8 h-8 rounded-[10px] bg-iosBlue text-white flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15"/>
+          </svg>
         </span>
+        <div class="leading-tight">
+          <p class="text-[15px] font-semibold tracking-tight text-iosInk">Smile Dental</p>
+          <p class="text-[11px] font-medium text-iosSub">Implant & Care Studio</p>
+        </div>
+      </a>
 
-        <h1 class="font-serif text-4xl sm:text-5xl md:text-6xl text-slate-900 mt-5 leading-[1.12]">
-          Gentle dental care designed for <span class="text-teal-800 italic">zero anxiety.</span>
+      <nav class="hidden md:flex items-center gap-8 text-[13px] font-medium text-iosSub">
+        <a href="#care" class="hover:text-iosInk transition">Clinical Care</a>
+        <a href="#pricing" class="hover:text-iosInk transition">Fee Guide</a>
+        <a href="#doctor" class="hover:text-iosInk transition">Specialist</a>
+        <a href="#faq" class="hover:text-iosInk transition">FAQs</a>
+      </nav>
+
+      <div class="flex items-center gap-3">
+        <a href="tel:+917781897778" class="hidden sm:inline-block text-[13px] font-medium text-iosSub hover:text-iosInk transition">
+          +91 77818 97778
+        </a>
+        <a href="#book" class="ios-press whitespace-nowrap bg-iosBlue hover:bg-iosBlueHover text-white text-[13px] font-medium px-4 py-2 rounded-full shadow-sm">
+          Book Visit
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. CALM APPLE-STYLE CLINICAL HERO -->
+  <section class="px-5 md:px-8 pt-10 pb-14 md:pt-16 md:pb-20 max-w-6xl mx-auto">
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+      <!-- Left Copy -->
+      <div class="lg:col-span-6">
+        <div class="inline-flex items-center gap-2 bg-white border border-black/[0.06] px-3.5 py-1.5 rounded-full shadow-xs">
+          <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span class="text-xs font-medium text-iosSub">Hospital Chowk, Motihari &nbsp;•&nbsp; Open Mon–Sat</span>
+        </div>
+
+        <h1 class="text-4xl sm:text-5xl md:text-[3.5rem] font-semibold text-iosInk mt-5 leading-[1.08] tracking-[-0.03em]">
+          Gentle, modern dentistry built around your comfort.
         </h1>
 
-        <p class="text-slate-600 mt-5 text-base md:text-lg max-w-xl leading-relaxed">
-          From single-sitting painless root canals to invisible aligners and permanent implants — transparent pricing and modern digital X-rays under one roof.
+        <p class="text-iosSub mt-5 text-base sm:text-[17px] leading-relaxed max-w-lg">
+          Single-sitting painless root canals, digital RVG X-rays, invisible aligners, and titanium implants — led by an Ex-AIIMS specialist with upfront, honest pricing.
         </p>
 
-        <div class="mt-8 flex flex-col sm:flex-row gap-3.5">
-          <a href="#book" class="text-center bg-teal-800 text-white font-semibold px-7 py-3.5 rounded-xl hover:bg-teal-900 transition shadow-md">
-            Pick Your Appointment Slot →
+        <div class="mt-8 flex flex-col sm:flex-row gap-3">
+          <a href="#book" class="ios-press text-center bg-iosBlue hover:bg-iosBlueHover text-white font-medium px-7 py-3.5 rounded-full text-sm sm:text-[15px] shadow-sm">
+            Book an Appointment
           </a>
-          <a href="#treatments" class="text-center bg-white border border-slate-300 text-slate-800 font-semibold px-7 py-3.5 rounded-xl hover:border-teal-800 transition">
-            Check Treatment Fees
+          <a href="#pricing" class="ios-press text-center bg-white hover:bg-neutral-50 border border-black/10 text-iosInk font-medium px-7 py-3.5 rounded-full text-sm sm:text-[15px]">
+            Explore Fee Guide
           </a>
         </div>
 
-        <!-- Quick Trust Numbers -->
-        <div class="mt-10 pt-8 border-t border-slate-200 grid grid-cols-3 gap-4 max-w-lg">
+        <!-- Minimal Clinical Metrics -->
+        <div class="mt-10 pt-7 border-t border-black/[0.07] grid grid-cols-3 gap-4 max-w-md">
           <div>
-            <p class="font-serif text-2xl sm:text-3xl text-teal-900">12+ Yrs</p>
-            <p class="text-xs text-slate-500 mt-0.5">Clinical Experience</p>
+            <p class="text-2xl sm:text-[26px] font-semibold tracking-tight text-iosInk">12+ yrs</p>
+            <p class="text-xs text-iosSub mt-0.5">Clinical Experience</p>
           </div>
           <div>
-            <p class="font-serif text-2xl sm:text-3xl text-teal-900">8,500+</p>
-            <p class="text-xs text-slate-500 mt-0.5">Smiles Restored</p>
+            <p class="text-2xl sm:text-[26px] font-semibold tracking-tight text-iosInk">8,500+</p>
+            <p class="text-xs text-iosSub mt-0.5">Patients Treated</p>
           </div>
           <div>
-            <p class="font-serif text-2xl sm:text-3xl text-teal-900">₹300</p>
-            <p class="text-xs text-slate-500 mt-0.5">Consultation Fee</p>
+            <p class="text-2xl sm:text-[26px] font-semibold tracking-tight text-iosBlue">₹300</p>
+            <p class="text-xs text-iosSub mt-0.5">Consultation Fee</p>
           </div>
         </div>
       </div>
 
-      <!-- Right Visual Card -->
-      <div class="lg:col-span-5 relative">
-        <div class="rounded-3xl overflow-hidden shadow-xl border border-slate-200 bg-white">
-          <img
-            src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=900&q=80"
-            alt="Modern Dental Clinic Interior"
-            onerror="this.style.display='none'"
-            class="w-full h-72 sm:h-96 object-cover"
-          />
-          <div class="p-5 flex items-center justify-between bg-white">
-            <div>
-              <p class="text-xs text-slate-500 font-medium">Next Available Today</p>
-              <p class="text-sm font-bold text-slate-900 mt-0.5">Evening Slots: 5:00 PM – 8:00 PM</p>
+      <!-- Right Clean Visual Card -->
+      <div class="lg:col-span-6">
+        <div class="ios-surface rounded-[28px] overflow-hidden p-2.5 bg-white">
+          <div class="relative rounded-[20px] overflow-hidden bg-neutral-100">
+            <img
+              src="https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&w=1000&q=85"
+              alt="Clean Modern Dental Operatory"
+              class="w-full h-[320px] sm:h-[420px] object-cover"
+            />
+          </div>
+
+          <!-- Clean Live Slot Footer Strip -->
+          <div class="px-3.5 py-3.5 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-3">
+              <span class="w-9 h-9 rounded-full bg-blue-50 text-iosBlue flex items-center justify-center shrink-0">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 6v6l4 2m6-2a10 10 0 11-20 0 10 10 0 0120 0z"/>
+                </svg>
+              </span>
+              <div>
+                <p class="text-xs font-medium text-iosSub">Next Available Today</p>
+                <p class="text-sm font-semibold text-iosInk">Evening Slots • 5:00 PM – 8:00 PM</p>
+              </div>
             </div>
-            <a href="#book" class="text-xs font-bold text-teal-800 bg-teal-50 px-3.5 py-2 rounded-lg hover:bg-teal-100">
-              Reserve →
+            <a href="#book" class="ios-press shrink-0 text-xs font-semibold text-iosBlue bg-blue-50 hover:bg-blue-100 px-4 py-2 rounded-full">
+              Reserve
             </a>
           </div>
         </div>
@@ -120,182 +255,358 @@
     </div>
   </section>
 
-  <!-- 3. INTERACTIVE TREATMENT TABS (PRO AGENCY SECRET #2) -->
-  <section id="treatments" class="px-5 md:px-16 py-16 bg-white border-y border-slate-200">
-    <div class="max-w-6xl mx-auto">
-      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-        <div>
-          <p class="text-xs font-bold uppercase tracking-widest text-teal-700">Transparent Care</p>
-          <h2 class="font-serif text-3xl md:text-4xl text-slate-900 mt-2">Treatments & Starting Fees</h2>
+  <!-- 3. CLINICAL STANDARDS (APPLE BENTO ROW) -->
+  <section id="care" class="px-5 md:px-8 py-12 max-w-6xl mx-auto reveal">
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="ios-surface ios-surface-hover rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-iosBlue flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/>
+          </svg>
         </div>
-
-        <!-- Category Tabs -->
-        <div class="flex flex-wrap gap-2">
-          <button onclick="filterTreatments('general', this)" class="tab-btn bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
-            General & Pain Relief
-          </button>
-          <button onclick="filterTreatments('cosmetic', this)" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
-            Braces & Whitening
-          </button>
-          <button onclick="filterTreatments('implants', this)" class="tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition">
-            Implants & Surgery
-          </button>
-        </div>
+        <h3 class="text-[16px] font-semibold text-iosInk mt-4 tracking-tight">Class-B Sterilization</h3>
+        <p class="text-[13px] text-iosSub mt-1.5 leading-relaxed">Vacuum-autoclaved instruments sealed in sterile pouches opened in front of you.</p>
       </div>
 
-      <!-- Treatment Cards Container (Updated dynamically by JavaScript) -->
-      <div id="treatmentGrid" class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6"></div>
-    </div>
-  </section>
-
-  <!-- 4. DOCTOR CREDENTIALS & HYGIENE BENTO GRID -->
-  <section id="doctor" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
-    <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
-      <!-- Doctor Bio Card -->
-      <div class="md:col-span-7 bg-white border border-slate-200 rounded-3xl p-7 sm:p-9 flex flex-col sm:flex-row gap-6 items-center">
-        <img
-          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=500&q=80"
-          alt="Dr. Ananya Verma"
-          onerror="this.style.display='none'"
-          class="w-28 h-28 sm:w-36 sm:h-36 rounded-2xl object-cover shrink-0 border border-slate-200"
-        />
-        <div>
-          <span class="text-xs font-bold text-teal-700 uppercase tracking-wider">Chief Dentist</span>
-          <h3 class="font-serif text-2xl sm:text-3xl text-slate-900 mt-1">Dr. Ananya Verma</h3>
-          <p class="text-xs font-semibold text-slate-500 mt-1">BDS, MDS (Endodontics) • Reg. No. A-14829</p>
-          <p class="text-sm text-slate-600 mt-3 leading-relaxed">
-            Ex-Senior Resident at AIIMS. Specializes in microscopic single-sitting root canals and anxiety-free treatments for kids and seniors.
-          </p>
+      <div class="ios-surface ios-surface-hover rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-iosBlue flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 13.5l10.5-11.25L12 10.5h8.25L9.75 21.75 12 13.5H3.75z"/>
+          </svg>
         </div>
+        <h3 class="text-[16px] font-semibold text-iosInk mt-4 tracking-tight">Painless 45-Min RCT</h3>
+        <p class="text-[13px] text-iosSub mt-1.5 leading-relaxed">Surface numbing gel and rotary endodontics for calm, single-sitting treatment.</p>
       </div>
 
-      <!-- Clinic Hygiene Standard Card -->
-      <div class="md:col-span-5 bg-teal-950 text-white rounded-3xl p-7 sm:p-9 flex flex-col justify-between">
-        <div>
-          <span class="text-xs font-bold text-amber-300 uppercase tracking-wider">Zero-Infection Promise</span>
-          <h3 class="font-serif text-2xl mt-2">4-Step Autoclave Sterilization</h3>
-          <p class="text-sm text-teal-100/80 mt-3 leading-relaxed">
-            Har patient ke liye sealed sterilized pouches aur fresh disposable kits open ki jaati hain — bilkul hospital-grade hygiene.
-          </p>
+      <div class="ios-surface ios-surface-hover rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-iosBlue flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+          </svg>
         </div>
-        <div class="mt-6 flex flex-wrap gap-2 text-xs">
-          <span class="bg-teal-900 border border-teal-700 px-3 py-1 rounded-full">Digital RVG X-Ray</span>
-          <span class="bg-teal-900 border border-teal-700 px-3 py-1 rounded-full">Zero-Wait Slots</span>
+        <h3 class="text-[16px] font-semibold text-iosInk mt-4 tracking-tight">Chairside Digital X-Ray</h3>
+        <p class="text-[13px] text-iosSub mt-1.5 leading-relaxed">Low-radiation RVG scans shown live on screen so every step is transparent.</p>
+      </div>
+
+      <div class="ios-surface ios-surface-hover rounded-3xl p-6">
+        <div class="w-10 h-10 rounded-2xl bg-blue-50 text-iosBlue flex items-center justify-center">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.25 8.25h19.5M2.25 9h19.5m-16.5 5.25h6m-6 2.25h3m-3.75 3h15a2.25 2.25 0 002.25-2.25V6.75A2.25 2.25 0 0019.5 4.5h-15a2.25 2.25 0 00-2.25 2.25v10.5A2.25 2.25 0 004.5 19.5z"/>
+          </svg>
         </div>
+        <h3 class="text-[16px] font-semibold text-iosInk mt-4 tracking-tight">0% EMI & All UPI</h3>
+        <p class="text-[13px] text-iosSub mt-1.5 leading-relaxed">Zero-interest monthly plans for braces, clear aligners, and dental implants.</p>
       </div>
     </div>
   </section>
 
-  <!-- 5. INTERACTIVE DATE & TIME SLOT BOOKING (PRO AGENCY SECRET #3) -->
-  <section id="book" class="px-5 md:px-16 py-16 bg-teal-50/70 border-y border-teal-100">
-    <div class="max-w-3xl mx-auto bg-white border border-slate-200 rounded-3xl p-6 sm:p-10 shadow-sm">
-      <div class="text-center">
-        <span class="text-xs font-bold uppercase tracking-widest text-teal-700">Instant Confirmation</span>
-        <h2 class="font-serif text-3xl sm:text-4xl text-slate-900 mt-2">Book Your Clinic Slot</h2>
-        <p class="text-sm text-slate-500 mt-2">Date aur time slot chuno — WhatsApp par turant appointment slip confirm ho jaayegi.</p>
+  <!-- 4. REDESIGNED PRICING: iOS SEGMENTED CONTROL + CLINICAL RATE SHEET -->
+  <section id="pricing" class="px-5 md:px-8 py-14 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-iosBlue">Transparent Fee Guide</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-iosInk mt-1.5">Upfront clinical pricing.</h2>
+        <p class="text-sm text-iosSub mt-2 max-w-md">No surprise bills. Tap any treatment below to pre-select it for your appointment.</p>
       </div>
 
-      <form id="bookingForm" class="mt-8 space-y-6">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Patient Full Name</label>
-            <input id="patientName" type="text" required placeholder="e.g. Rahul Kumar"
-              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-slate-700 mb-1.5">Preferred Date</label>
-            <input id="visitDate" type="date" required
-              class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none" />
-          </div>
-        </div>
-
-        <!-- Visual Time Slot Selector -->
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-2">Select Time Slot</label>
-          <div id="slotContainer" class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
-            <button type="button" onclick="selectSlot(this, '10:30 AM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">10:30 AM</button>
-            <button type="button" onclick="selectSlot(this, '12:00 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">12:00 PM</button>
-            <button type="button" onclick="selectSlot(this, '04:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">04:30 PM</button>
-            <button type="button" onclick="selectSlot(this, '05:30 PM')" class="slot-btn border-2 border-teal-800 bg-teal-800 text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition">05:30 PM</button>
-            <button type="button" onclick="selectSlot(this, '06:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">06:30 PM</button>
-            <button type="button" onclick="selectSlot(this, '07:30 PM')" class="slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition">07:30 PM</button>
-          </div>
-        </div>
-
-        <div>
-          <label class="block text-xs font-semibold text-slate-700 mb-1.5">Dental Concern</label>
-          <select id="patientConcern"
-            class="w-full px-4 py-3 rounded-xl bg-slate-50 border border-slate-300 text-sm focus:border-teal-700 focus:bg-white outline-none">
-            <option value="Tooth Pain / Root Canal">Tooth Pain / Root Canal</option>
-            <option value="Scaling & Teeth Cleaning">Scaling & Teeth Cleaning</option>
-            <option value="Braces / Clear Aligners">Braces / Clear Aligners</option>
-            <option value="Dental Implant / Crown">Dental Implant / Crown</option>
-            <option value="General Checkup">General Checkup (₹300)</option>
-          </select>
-        </div>
-
-        <button type="submit"
-          class="w-full bg-teal-800 text-white font-bold py-4 rounded-xl hover:bg-teal-900 transition shadow-md text-sm sm:text-base">
-          Confirm Slot on WhatsApp →
+      <!-- True iOS Sliding Segmented Control -->
+      <div class="relative inline-grid grid-cols-3 bg-[#E5E5EA] p-1 rounded-full w-full md:w-auto select-none" id="segmentedControl">
+        <div id="tabIndicator" class="absolute top-1 bottom-1 left-1 bg-white rounded-full"></div>
+        <button type="button" onclick="switchCategory('general', this)" class="seg-btn relative z-10 px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-semibold text-iosInk rounded-full transition-colors whitespace-nowrap">
+          General & RCT
         </button>
-      </form>
-    </div>
-  </section>
-
-  <!-- 6. VERIFIED GOOGLE REVIEWS -->
-  <section id="reviews" class="px-5 md:px-16 py-16 max-w-6xl mx-auto">
-    <h2 class="font-serif text-3xl md:text-4xl text-center text-slate-900">What Our Patients Say</h2>
-    <div class="mt-10 grid grid-cols-1 md:grid-cols-3 gap-6">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"Mera root canal bilkul painless raha. Dr. Ananya har step pehle explain karti hain, aur waiting time zero tha."</p>
-        <p class="text-xs font-bold text-slate-900 mt-4">— Priya Sinha • Google Review</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"Clinic bahut clean aur modern hai. Mere papa ka implant smooth raha aur fees pehle hi clear bata di gayi thi."</p>
-        <p class="text-xs font-bold text-slate-900 mt-4">— Amitabh Jha • Google Review</p>
-      </div>
-      <div class="bg-white border border-slate-200 rounded-2xl p-6">
-        <p class="text-amber-500 text-sm">★★★★★</p>
-        <p class="text-sm text-slate-600 mt-3 leading-relaxed">"WhatsApp par slot book kiya tha aur exact 5:30 PM par number aa gaya. Kids ke liye bhi kaafi friendly staff hai."</p>
-        <p class="text-xs font-bold text-slate-900 mt-4">— Neha Agarwal • Google Review</p>
+        <button type="button" onclick="switchCategory('cosmetic', this)" class="seg-btn relative z-10 px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium text-iosSub rounded-full transition-colors whitespace-nowrap">
+          Aligners & Smile
+        </button>
+        <button type="button" onclick="switchCategory('implants', this)" class="seg-btn relative z-10 px-4 sm:px-5 py-2 text-xs sm:text-[13px] font-medium text-iosSub rounded-full transition-colors whitespace-nowrap">
+          Implants & Caps
+        </button>
       </div>
     </div>
-  </section>
 
-  <!-- 7. INTERACTIVE FAQ ACCORDION -->
-  <section id="faq" class="px-5 md:px-16 py-16 bg-white border-t border-slate-200">
-    <div class="max-w-3xl mx-auto">
-      <h2 class="font-serif text-3xl text-center text-slate-900">Common Questions</h2>
-      <div class="mt-8 space-y-3">
-        <div class="border border-slate-200 rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
-            <span>Kya Root Canal mein dard hota hai?</span>
-            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
-          </button>
-          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
-            Bilkul nahi. Hum digital anesthesia aur rotary endodontics use karte hain, jisse 90% cases single sitting mein painless complete ho jaate hain.
+    <!-- Asymmetric Clinical Ledger + First-Visit Summary Card -->
+    <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <!-- Left: iOS Grouped Rate Sheet List -->
+      <div class="lg:col-span-8 ios-surface rounded-[26px] overflow-hidden">
+        <div class="px-6 py-3.5 bg-[#FAFAFC] border-b border-black/[0.06] flex items-center justify-between text-[11px] font-semibold uppercase tracking-wider text-iosSub">
+          <span>Procedure & Details</span>
+          <span>Starting Fee</span>
+        </div>
+        <div id="feeSheetList" class="divide-y divide-black/[0.06]"></div>
+      </div>
+
+      <!-- Right: Crisp Clinical Visit & EMI Summary Card -->
+      <div class="lg:col-span-4 ios-surface rounded-[26px] p-6 sm:p-7 bg-white space-y-5">
+        <div>
+          <span class="inline-block text-[11px] font-semibold text-iosBlue bg-blue-50 px-3 py-1 rounded-full">First Visit Standard</span>
+          <h3 class="text-xl font-semibold tracking-tight text-iosInk mt-3">Checkup & Diagnosis</h3>
+          <p class="text-[13px] text-iosSub mt-1 leading-relaxed">Complete oral examination and honest treatment plan before any procedure begins.</p>
+        </div>
+
+        <div class="bg-iosBg rounded-2xl p-4 space-y-3">
+          <div class="flex items-center justify-between text-sm">
+            <span class="text-iosSub">Specialist Consultation</span>
+            <span class="font-semibold text-iosInk">₹300</span>
+          </div>
+          <div class="border-t border-black/[0.06] pt-3 flex items-center justify-between text-sm">
+            <span class="text-iosSub">Digital RVG X-Ray (if needed)</span>
+            <span class="font-semibold text-iosInk">₹200</span>
+          </div>
+          <div class="border-t border-black/[0.06] pt-3 flex items-center justify-between text-sm">
+            <span class="text-iosSub">0% Monthly EMI Plans</span>
+            <span class="font-semibold text-emerald-600">Available</span>
           </div>
         </div>
 
-        <div class="border border-slate-200 rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
-            <span>Consultation fees kitni hai aur kya X-ray included hai?</span>
-            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
-          </button>
-          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
-            First checkup aur treatment plan ₹300 hai. Agar digital RVG X-ray zaroori ho toh woh ₹200 extra hota hai, aur sabhi charges kaam shuru karne se pehle bataye jaate hain.
+        <div class="space-y-2 text-xs text-iosSub">
+          <p class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-iosBlue"></span>
+            All UPI apps, Credit/Debit Cards & Cash accepted
+          </p>
+          <p class="flex items-center gap-2">
+            <span class="w-1.5 h-1.5 rounded-full bg-iosBlue"></span>
+            Printed & digital treatment receipt provided
+          </p>
+        </div>
+
+        <a href="#book" class="ios-press block text-center bg-iosInk hover:bg-neutral-800 text-white text-sm font-medium py-3.5 rounded-full">
+          Book ₹300 Consultation
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. MEET THE SPECIALIST (CLEAN CLINICAL PROFILE) -->
+  <section id="doctor" class="px-5 md:px-8 py-12 max-w-6xl mx-auto reveal">
+    <div class="ios-surface rounded-[30px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <div class="lg:col-span-5 bg-neutral-100">
+        <img
+          src="https://images.unsplash.com/photo-1559839734-2b71ea197ec2?auto=format&fit=crop&w=800&q=85"
+          alt="Dr. Ananya Verma - Chief Dental Surgeon"
+          loading="lazy"
+          class="w-full h-80 sm:h-96 lg:h-full object-cover object-top"
+        />
+      </div>
+
+      <div class="lg:col-span-7 p-7 sm:p-11 flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-iosBlue">Chief Dental Surgeon</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-iosInk mt-2">Dr. Ananya Verma</h2>
+          <p class="text-sm font-medium text-iosSub mt-1">BDS, MDS (Endodontics) &nbsp;•&nbsp; Ex-AIIMS Senior Resident</p>
+
+          <p class="text-[15px] text-iosSub mt-5 leading-relaxed max-w-xl">
+            With over 12 years of clinical experience and 8,500+ successful treatments, Dr. Ananya specializes in microscopic painless root canals, clear aligners, and minimally invasive titanium implants. Every visit starts with listening first and explaining your options clearly.
+          </p>
+
+          <div class="mt-7 grid grid-cols-2 sm:grid-cols-3 gap-4 pt-6 border-t border-black/[0.07]">
+            <div>
+              <p class="text-[11px] font-medium text-iosSub">Focus Area</p>
+              <p class="text-sm font-semibold text-iosInk mt-0.5">Painless RCT & Implants</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium text-iosSub">Former Role</p>
+              <p class="text-sm font-semibold text-iosInk mt-0.5">AIIMS Senior Resident</p>
+            </div>
+            <div>
+              <p class="text-[11px] font-medium text-iosSub">Languages</p>
+              <p class="text-sm font-semibold text-iosInk mt-0.5">English & Hindi</p>
+            </div>
           </div>
         </div>
 
-        <div class="border border-slate-200 rounded-2xl overflow-hidden">
-          <button onclick="toggleFaq(this)" class="w-full text-left px-6 py-4 font-semibold text-sm flex items-center justify-between bg-slate-50 hover:bg-slate-100">
-            <span>Kya EMI ya UPI payment available hai?</span>
-            <span class="faq-icon text-teal-800 text-lg font-bold">+</span>
+        <div class="mt-8">
+          <a href="#book" class="ios-press inline-flex items-center gap-2 bg-iosBlue hover:bg-iosBlueHover text-white font-medium text-sm px-6 py-3 rounded-full shadow-sm">
+            Schedule With Dr. Ananya
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3"/></svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. VERIFIED PATIENT REVIEWS -->
+  <section id="reviews" class="px-5 md:px-8 py-12 max-w-6xl mx-auto reveal">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+      <div>
+        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-iosBlue">Patient Feedback</p>
+        <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-iosInk mt-1">Trusted across Motihari.</h2>
+      </div>
+      <p class="text-sm font-medium text-iosSub">4.9 / 5 average Google rating</p>
+    </div>
+
+    <div class="mt-7 grid grid-cols-1 md:grid-cols-3 gap-5">
+      <div class="ios-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex gap-1 text-iosBlue text-xs tracking-wider">★★★★★</div>
+          <p class="text-sm text-iosInk/85 mt-3.5 leading-relaxed">"I used to avoid dentists out of fear, but Dr. Ananya finished my root canal in a single sitting without any pain. Cleanest clinic I have visited."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs">
+          <span class="font-semibold text-iosInk">Rahul Kumar</span>
+          <span class="text-iosSub">Single-Sitting RCT</span>
+        </div>
+      </div>
+
+      <div class="ios-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex gap-1 text-iosBlue text-xs tracking-wider">★★★★★</div>
+          <p class="text-sm text-iosInk/85 mt-3.5 leading-relaxed">"Booked my father's dental implant online. Every cost was explained beforehand, sterile instruments were opened in front of us, and recovery was smooth."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs">
+          <span class="font-semibold text-iosInk">Priya Sinha</span>
+          <span class="text-iosSub">Titanium Implant</span>
+        </div>
+      </div>
+
+      <div class="ios-surface rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <div class="flex gap-1 text-iosBlue text-xs tracking-wider">★★★★★</div>
+          <p class="text-sm text-iosInk/85 mt-3.5 leading-relaxed">"Started my invisible aligners on 0% EMI. Even late at night the clinic's AI desk answered all my fee questions and helped me pick a morning slot."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-black/[0.06] flex items-center justify-between text-xs">
+          <span class="font-semibold text-iosInk">Ankit Raj</span>
+          <span class="text-iosSub">Clear Aligners</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. APPOINTMENT BOOKING (AUTO GOOGLE SHEET + WHATSAPP) -->
+  <section id="book" class="px-5 md:px-8 py-14 max-w-6xl mx-auto reveal">
+    <div class="ios-surface rounded-[30px] overflow-hidden grid grid-cols-1 lg:grid-cols-12">
+      <!-- Left Info Panel -->
+      <div class="lg:col-span-5 bg-[#FAFAFC] p-7 sm:p-10 border-b lg:border-b-0 lg:border-r border-black/[0.06] flex flex-col justify-between">
+        <div>
+          <p class="text-xs font-semibold uppercase tracking-[0.14em] text-iosBlue">Instant Scheduling</p>
+          <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-iosInk mt-2">Reserve your clinic slot.</h2>
+          <p class="text-sm text-iosSub mt-3 leading-relaxed">
+            Pick your preferred date and time — your slot is logged instantly in our clinic register and confirmed on WhatsApp with minimal wait time.
+          </p>
+
+          <div class="mt-8 space-y-4">
+            <div class="bg-white border border-black/[0.06] rounded-2xl p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-iosSub">Clinic Location</p>
+              <p class="text-sm font-medium text-iosInk mt-1">Smile Dental & Implant Studio, Hospital Chowk, Motihari</p>
+            </div>
+            <div class="bg-white border border-black/[0.06] rounded-2xl p-4">
+              <p class="text-[11px] font-semibold uppercase tracking-wider text-iosSub">Clinic Timings</p>
+              <p class="text-sm font-medium text-iosInk mt-1">Mon – Sat: 10:00 AM – 8:00 PM (Sunday Closed)</p>
+            </div>
+          </div>
+        </div>
+
+        <p class="text-xs text-iosSub mt-8">
+          Urgent toothache today? Call <a href="tel:+917781897778" class="font-semibold text-iosBlue hover:underline">+91 77818 97778</a> directly.
+        </p>
+      </div>
+
+      <!-- Right Form -->
+      <div class="lg:col-span-7 p-7 sm:p-10 bg-white">
+        <form id="bookingForm" class="space-y-6">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-iosInk mb-2">Patient Full Name</label>
+              <input id="patientName" type="text" required placeholder="e.g. Rohan Sharma"
+                class="w-full px-4 py-3.5 rounded-2xl bg-iosBg border border-transparent text-sm text-iosInk placeholder:text-iosSub/60 focus:bg-white focus:border-iosBlue focus:ring-4 focus:ring-blue-500/10 outline-none transition" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-iosInk mb-2">Preferred Date</label>
+              <input id="visitDate" type="date" required
+                class="w-full px-4 py-3.5 rounded-2xl bg-iosBg border border-transparent text-sm text-iosInk focus:bg-white focus:border-iosBlue focus:ring-4 focus:ring-blue-500/10 outline-none transition" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-iosInk mb-2.5">Select Time Slot</label>
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+              <button type="button" onclick="selectSlot(this, '10:30 AM')" class="slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15">10:30 AM</button>
+              <button type="button" onclick="selectSlot(this, '12:00 PM')" class="slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15">12:00 PM</button>
+              <button type="button" onclick="selectSlot(this, '02:00 PM')" class="slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15">02:00 PM</button>
+              <button type="button" onclick="selectSlot(this, '05:00 PM')" class="slot-btn ios-press bg-iosBlue text-white text-xs sm:text-[13px] font-semibold py-3 rounded-2xl shadow-sm">05:00 PM</button>
+              <button type="button" onclick="selectSlot(this, '06:30 PM')" class="slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15">06:30 PM</button>
+              <button type="button" onclick="selectSlot(this, '07:30 PM')" class="slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15">07:30 PM</button>
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-semibold text-iosInk mb-2">Treatment / Concern</label>
+            <select id="patientConcern"
+              class="w-full px-4 py-3.5 rounded-2xl bg-iosBg border border-transparent text-sm font-medium text-iosInk focus:bg-white focus:border-iosBlue focus:ring-4 focus:ring-blue-500/10 outline-none transition">
+              <option value="General Checkup / Consultation (₹300)">General Checkup / Consultation (₹300)</option>
+              <option value="Painless Single-Sitting Root Canal (₹3,500)">Painless Single-Sitting Root Canal (₹3,500)</option>
+              <option value="Ultrasonic Scaling & Polish (₹999)">Ultrasonic Scaling & Polish (₹999)</option>
+              <option value="Tooth-Colored Filling (₹800)">Tooth-Colored Filling (₹800)</option>
+              <option value="Kids Dental Checkup (₹500)">Kids Dental Checkup (₹500)</option>
+              <option value="Invisible Clear Aligners (₹35,000 • 0% EMI)">Invisible Clear Aligners (₹35,000 • 0% EMI)</option>
+              <option value="Ceramic / Metal Braces (₹18,000 • 0% EMI)">Ceramic / Metal Braces (₹18,000 • 0% EMI)</option>
+              <option value="Laser Teeth Whitening (₹4,500)">Laser Teeth Whitening (₹4,500)</option>
+              <option value="Titanium Dental Implant (₹22,000)">Titanium Dental Implant (₹22,000)</option>
+              <option value="Zirconia Crown / Cap (₹4,500)">Zirconia Crown / Cap (₹4,500)</option>
+              <option value="Wisdom Tooth Removal (₹2,500)">Wisdom Tooth Removal (₹2,500)</option>
+            </select>
+          </div>
+
+          <button type="submit"
+            class="ios-press w-full bg-iosBlue hover:bg-iosBlueHover text-white font-medium py-4 rounded-full text-sm sm:text-[15px] shadow-sm">
+            Confirm Slot on WhatsApp
           </button>
-          <div class="faq-answer hidden px-6 py-4 text-sm text-slate-600 bg-white border-t border-slate-100">
-            Haan, sabhi UPI apps, cards aur braces/implants ke liye 0% monthly EMI options available hain.
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. SMOOTH iOS ACCORDION FAQS -->
+  <section id="faq" class="px-5 md:px-8 py-12 max-w-3xl mx-auto reveal">
+    <div class="text-center">
+      <p class="text-xs font-semibold uppercase tracking-[0.14em] text-iosBlue">Common Questions</p>
+      <h2 class="text-3xl sm:text-4xl font-semibold tracking-[-0.03em] text-iosInk mt-1.5">Before your visit.</h2>
+    </div>
+
+    <div class="mt-8 ios-surface rounded-[26px] divide-y divide-black/[0.06] overflow-hidden">
+      <div class="faq-item open px-6 py-5">
+        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
+          <span class="text-[15px] font-semibold text-iosInk">Is the single-sitting root canal really painless?</span>
+          <svg class="faq-chevron w-4 h-4 text-iosSub shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <div class="faq-inner">
+            <p class="text-sm text-iosSub pt-3 leading-relaxed">
+              Yes. We use surface numbing gel before gentle local anesthesia and modern rotary endodontic tools so the 45-minute procedure feels calm and comfortable.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item px-6 py-5">
+        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
+          <span class="text-[15px] font-semibold text-iosInk">Do you offer 0% EMI for braces, aligners, and implants?</span>
+          <svg class="faq-chevron w-4 h-4 text-iosSub shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <div class="faq-inner">
+            <p class="text-sm text-iosSub pt-3 leading-relaxed">
+              Yes, zero-interest monthly payment options are available on Clear Aligners (₹35,000+), Braces (₹18,000+), and Titanium Implants (₹22,000+). All UPI apps and cards are accepted.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="faq-item px-6 py-5">
+        <button type="button" onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left gap-4">
+          <span class="text-[15px] font-semibold text-iosInk">What does the first checkup cost?</span>
+          <svg class="faq-chevron w-4 h-4 text-iosSub shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5"/>
+          </svg>
+        </button>
+        <div class="faq-body">
+          <div class="faq-inner">
+            <p class="text-sm text-iosSub pt-3 leading-relaxed">
+              Consultation with Dr. Ananya Verma is ₹300. If a Digital RVG X-Ray is needed for accurate diagnosis, it is ₹200 extra — zero hidden charges.
+            </p>
           </div>
         </div>
       </div>
@@ -303,29 +614,75 @@
   </section>
 
   <!-- FOOTER -->
-  <footer class="bg-slate-950 text-slate-400 text-center py-8 px-5 text-xs">
-    <p class="text-white font-semibold">Smile Dental Clinic  & Implant Studio</p>
-    <p class="mt-1">Hospital Chowk, Motihari • Mon–Sat: 10 AM – 8 PM</p>
-    <p class="mt-3 text-slate-500">© 2026 Demo Website Crafted by Shahbaz.</p>
+  <footer class="border-t border-black/[0.06] bg-white text-center py-9 px-5 text-xs text-iosSub mt-8">
+    <p class="text-sm font-semibold text-iosInk">Smile Dental & Implant Studio</p>
+    <p class="mt-1">Hospital Chowk, Motihari &nbsp;•&nbsp; Mon–Sat: 10:00 AM – 8:00 PM</p>
+    <p class="mt-2.5 text-iosSub/65">© 2026 Crafted by Grooty Studio.</p>
   </footer>
 
-  <!-- PRO AGENCY SECRET #4: MOBILE STICKY BOTTOM BAR -->
-  <div class="md:hidden fixed bottom-0 inset-x-0 z-50 bg-white border-t border-slate-200 px-4 py-3 flex gap-3 shadow-2xl">
-    <a href="tel:+917781897778" class="flex-1 text-center border border-teal-800 text-teal-800 font-bold text-xs py-3 rounded-xl">
-      📞 Call Clinic
+  <!-- MOBILE FROSTED STICKY BAR -->
+  <div class="md:hidden fixed bottom-0 inset-x-0 z-40 ios-nav px-4 py-3 flex gap-2.5">
+    <a href="tel:+917781897778" class="ios-press flex-1 text-center bg-iosBg text-iosInk font-semibold text-xs py-3 rounded-full">
+      Call Clinic
     </a>
-    <a href="#book" class="flex-1 text-center bg-teal-800 text-white font-bold text-xs py-3 rounded-xl">
-      📅 Book Slot
+    <a href="#book" class="ios-press flex-1 text-center bg-iosBlue text-white font-semibold text-xs py-3 rounded-full">
+      Book Appointment
     </a>
   </div>
 
-  <!-- JAVASCRIPT: TABS + SLOT PICKER + FAQ + WHATSAPP -->
-  <script>
-    // APNA WHATSAPP NUMBER YAHAN DAALO (91 + 10-digit number)
-    const clinicPhone = "917781897778";
-    let selectedSlot = "05:30 PM";
+  <!-- 9. iMESSAGE-STYLE LIVE GEMINI AI RECEPTIONIST -->
+  <div class="fixed bottom-20 md:bottom-6 right-4 sm:right-6 z-50">
+    <div id="clinicAiBox" class="chat-closed mb-3 w-[320px] sm:w-[370px] bg-white border border-black/10 rounded-[26px] shadow-[0_24px_60px_rgba(0,0,0,0.14)] overflow-hidden">
+      <div class="bg-[#FAFAFC] border-b border-black/[0.06] px-4 py-3.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-full bg-iosBlue text-white flex items-center justify-center text-xs font-semibold">AI</span>
+          <div>
+            <p class="text-[13px] font-semibold text-iosInk flex items-center gap-1.5">
+              Smile Dental Desk
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            </p>
+            <p class="text-[11px] text-iosSub">24/7 Patient Receptionist</p>
+          </div>
+        </div>
+        <button type="button" onclick="toggleClinicChat()" class="ios-press w-7 h-7 rounded-full bg-iosBg text-iosSub hover:text-iosInk flex items-center justify-center text-xs font-semibold">✕</button>
+      </div>
 
-    // Default date = Tomorrow
+      <div id="clinicChatMessages" class="p-4 h-64 overflow-y-auto space-y-2.5 text-[12.5px] bg-white">
+        <div class="bg-iosBg text-iosInk px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed">
+          Namaste! Main Smile Dental Clinic ki AI Receptionist hoon. Treatment fees, timings, painless root canal ya EMI ke baare mein kuch bhi poochiye.
+        </div>
+      </div>
+
+      <!-- Clean Quick Prompt Pills -->
+      <div class="px-3 py-2 bg-[#FAFAFC] border-t border-black/[0.05] flex gap-1.5 overflow-x-auto">
+        <button type="button" onclick="sendClinicQuestion('Root canal ka kharcha kitna hai?')" class="ios-press whitespace-nowrap text-[11px] bg-white border border-black/10 hover:border-iosBlue text-iosInk font-medium px-3 py-1.5 rounded-full">RCT Fees?</button>
+        <button type="button" onclick="sendClinicQuestion('Clinic kab khula rehta hai?')" class="ios-press whitespace-nowrap text-[11px] bg-white border border-black/10 hover:border-iosBlue text-iosInk font-medium px-3 py-1.5 rounded-full">Timings?</button>
+        <button type="button" onclick="sendClinicQuestion('Kya braces par EMI milegi?')" class="ios-press whitespace-nowrap text-[11px] bg-white border border-black/10 hover:border-iosBlue text-iosInk font-medium px-3 py-1.5 rounded-full">EMI Options?</button>
+      </div>
+
+      <form id="clinicChatForm" class="p-2.5 bg-white border-t border-black/[0.06] flex items-center gap-2">
+        <input id="clinicChatInput" type="text" placeholder="Ask about fees, timings..."
+          class="flex-1 bg-iosBg rounded-full px-4 py-2.5 text-xs text-iosInk placeholder:text-iosSub/70 outline-none focus:ring-2 focus:ring-iosBlue/25" />
+        <button id="clinicSendBtn" type="submit" class="ios-press bg-iosBlue hover:bg-iosBlueHover text-white font-semibold text-xs px-4 py-2.5 rounded-full">
+          Send
+        </button>
+      </form>
+    </div>
+
+    <button type="button" onclick="toggleClinicChat()"
+      class="ios-press ml-auto flex items-center gap-2.5 bg-iosInk hover:bg-neutral-800 text-white font-medium text-xs sm:text-[13px] px-5 py-3.5 rounded-full shadow-[0_10px_30px_rgba(0,0,0,0.18)]">
+      <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+      Ask AI Receptionist
+    </button>
+  </div>
+
+  <!-- OPTIMIZED JAVASCRIPT -->
+  <script>
+    const clinicPhone = "917781897778";
+    const sheetURL = "https://script.google.com/macros/s/AKfycbzLOt_Q-yHyBiks4fOT-jovFcy1vMkRhh6lFBKi1jQjpvR6qCmDsayZiLqLkxgJs2KP/exec";
+    let selectedSlot = "05:00 PM";
+
+    // Default Date = Tomorrow
     const dateInput = document.getElementById("visitDate");
     const tomorrow = new Date();
     tomorrow.setDate(tomorrow.getDate() + 1);
@@ -333,75 +690,109 @@
     dateInput.min = new Date().toISOString().split("T")[0];
     dateInput.value = yyyyMmDd;
 
-    // 1. Treatment Data & Dynamic Tabs
-    const treatmentsData = {
+    // 1. Clinical Rate Sheet Data (100% Synced with api/chat.js)
+    const feeData = {
       general: [
-        { name: "Painless Root Canal", price: "₹3,500", time: "Single Sitting (45 min)", desc: "Rotary digital RCT to save infected teeth without pain." },
-        { name: "Ultrasonic Scaling & Polish", price: "₹999", time: "30 mins", desc: "Removes plaque, tartar, and coffee/tea stains safely." },
-        { name: "Tooth-Colored Filling", price: "₹800", time: "25 mins", desc: "Natural composite restoration that matches your exact tooth shade." },
-        { name: "Kids Dental Checkup", price: "₹500", time: "20 mins", desc: "Gentle cavity check and fluoride care for children." }
+        { name: "Painless Single-Sitting Root Canal", price: "₹3,500", badge: "45 mins", option: "Painless Single-Sitting Root Canal (₹3,500)", desc: "Rotary RCT with digital apex locator and gentle local numbing." },
+        { name: "Ultrasonic Scaling & Polish", price: "₹999", badge: "30 mins", option: "Ultrasonic Scaling & Polish (₹999)", desc: "Deep tartar and stain removal for healthy gums and fresh enamel." },
+        { name: "Tooth-Colored Composite Filling", price: "₹800", badge: "20 mins", option: "Tooth-Colored Filling (₹800)", desc: "Shade-matched invisible restoration for cavities and chipped teeth." },
+        { name: "Kids Dental Checkup", price: "₹500", badge: "Pediatric", option: "Kids Dental Checkup (₹500)", desc: "Calm cavity screening, fluoride care, and growth monitoring." }
       ],
       cosmetic: [
-        { name: "Invisible Clear Aligners", price: "₹35,000", time: "0% EMI Available", desc: "Removable, transparent aligners with 3D smile preview." },
-        { name: "Laser Teeth Whitening", price: "₹4,500", time: "45 mins", desc: "Up to 4 shades brighter smile in a single clinic visit." },
-        { name: "Ceramic / Metal Braces", price: "₹18,000", time: "Monthly Visits", desc: "Precision alignment for teens and adults." }
+        { name: "Invisible Clear Aligners", price: "₹35,000", badge: "0% EMI", option: "Invisible Clear Aligners (₹35,000 • 0% EMI)", desc: "Removable, nearly invisible custom trays mapped digitally." },
+        { name: "Ceramic / Metal Braces", price: "₹18,000", badge: "0% EMI", option: "Ceramic / Metal Braces (₹18,000 • 0% EMI)", desc: "Precision orthodontic alignment with monthly specialist follow-ups." },
+        { name: "Laser Teeth Whitening", price: "₹4,500", badge: "1 Visit", option: "Laser Teeth Whitening (₹4,500)", desc: "Safe enamel-friendly clinical brightening up to 4 shades lighter." }
       ],
       implants: [
-        { name: "Titanium Dental Implant", price: "₹22,000", time: "Lifetime Warranty", desc: "Permanent natural-looking tooth replacement with Swiss implants." },
-        { name: "Zirconia Crown / Cap", price: "₹4,500", time: "Metal-Free", desc: "Ultra-strong, natural translucent caps with 10-year warranty." },
-        { name: "Wisdom Tooth Removal", price: "₹2,500", time: "Micro-Surgical", desc: "Quick, low-swelling extraction under local anesthesia." }
+        { name: "Titanium Dental Implant", price: "₹22,000", badge: "Lifetime Warranty", option: "Titanium Dental Implant (₹22,000)", desc: "Biocompatible permanent tooth replacement that functions naturally." },
+        { name: "Zirconia Crown / Cap", price: "₹4,500", badge: "Metal-Free", option: "Zirconia Crown / Cap (₹4,500)", desc: "High-strength natural-shade ceramic cap with precision digital fit." },
+        { name: "Wisdom Tooth Removal", price: "₹2,500", badge: "Minimally Invasive", option: "Wisdom Tooth Removal (₹2,500)", desc: "Gentle extraction with smooth healing and dedicated post-care." }
       ]
     };
 
-    function renderTreatments(category) {
-      const grid = document.getElementById("treatmentGrid");
-      grid.innerHTML = treatmentsData[category].map(item => `
-        <div class="p-6 rounded-2xl border border-slate-200 bg-[#FAF9F6] hover:border-teal-700 transition flex flex-col justify-between">
-          <div>
-            <span class="text-[11px] font-bold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">${item.time}</span>
-            <h3 class="text-lg font-bold text-slate-900 mt-3">${item.name}</h3>
-            <p class="text-sm text-slate-600 mt-2">${item.desc}</p>
+    function pickProcedure(optionVal) {
+      const sel = document.getElementById("patientConcern");
+      if (sel) sel.value = optionVal;
+      document.getElementById("book").scrollIntoView({ behavior: "smooth" });
+    }
+
+    function renderFeeSheet(cat) {
+      const list = document.getElementById("feeSheetList");
+      list.innerHTML = feeData[cat].map(item => `
+        <div onclick="pickProcedure('${item.option}')"
+          class="tab-animate group px-5 sm:px-6 py-4.5 py-5 flex items-center justify-between gap-4 hover:bg-[#FAFAFC] cursor-pointer transition-colors">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <h3 class="text-[15px] font-semibold text-iosInk group-hover:text-iosBlue transition-colors">${item.name}</h3>
+              <span class="text-[11px] font-medium text-iosSub bg-iosBg px-2.5 py-0.5 rounded-full">${item.badge}</span>
+            </div>
+            <p class="text-[13px] text-iosSub mt-1 leading-relaxed">${item.desc}</p>
           </div>
-          <div class="mt-5 pt-4 border-t border-slate-200 flex items-center justify-between">
-            <p class="text-xs text-slate-500">Starts at <span class="text-base font-extrabold text-slate-900 ml-1">${item.price}</span></p>
-            <a href="#book" class="text-xs font-bold text-teal-800 hover:underline">Book →</a>
+          <div class="shrink-0 text-right flex items-center gap-3">
+            <div>
+              <p class="text-[16px] font-semibold text-iosInk tracking-tight">${item.price}</p>
+              <p class="text-[11px] text-iosBlue font-medium">Select</p>
+            </div>
+            <svg class="w-4 h-4 text-iosSub/50 group-hover:text-iosBlue group-hover:translate-x-0.5 transition-all hidden sm:block" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5"/>
+            </svg>
           </div>
         </div>
       `).join("");
     }
 
-    function filterTreatments(category, btn) {
-      document.querySelectorAll(".tab-btn").forEach(b => {
-        b.className = "tab-btn bg-slate-100 text-slate-700 hover:bg-slate-200 text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
-      });
-      btn.className = "tab-btn bg-teal-800 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-full transition";
-      renderTreatments(category);
+    // 2. Smooth Sliding iOS Segmented Control
+    const indicator = document.getElementById("tabIndicator");
+    let activeTabBtn = document.querySelector(".seg-btn");
+
+    function positionIndicator(btn) {
+      indicator.style.width = btn.offsetWidth + "px";
+      indicator.style.transform = `translateX(${btn.offsetLeft - 4}px)`;
     }
 
-    // Initial load
-    renderTreatments("general");
+    function switchCategory(cat, btn) {
+      activeTabBtn = btn;
+      document.querySelectorAll(".seg-btn").forEach(b => {
+        b.classList.remove("font-semibold", "text-iosInk");
+        b.classList.add("font-medium", "text-iosSub");
+      });
+      btn.classList.remove("font-medium", "text-iosSub");
+      btn.classList.add("font-semibold", "text-iosInk");
+      positionIndicator(btn);
+      renderFeeSheet(cat);
+    }
 
-    // 2. Time Slot Picker Logic
+    window.addEventListener("load", () => positionIndicator(activeTabBtn));
+    window.addEventListener("resize", () => positionIndicator(activeTabBtn));
+    renderFeeSheet("general");
+    requestAnimationFrame(() => positionIndicator(activeTabBtn));
+
+    // 3. Time Slot Picker
     function selectSlot(clickedBtn, timeText) {
       selectedSlot = timeText;
       document.querySelectorAll(".slot-btn").forEach(btn => {
-        btn.className = "slot-btn border border-slate-300 bg-slate-50 text-slate-700 text-xs sm:text-sm font-semibold py-2.5 rounded-xl hover:border-teal-700 transition";
+        btn.className = "slot-btn ios-press bg-iosBg text-iosInk text-xs sm:text-[13px] font-medium py-3 rounded-2xl border border-transparent hover:border-black/15";
       });
-      clickedBtn.className = "slot-btn border-2 border-teal-800 bg-teal-800 text-white text-xs sm:text-sm font-semibold py-2.5 rounded-xl transition";
+      clickedBtn.className = "slot-btn ios-press bg-iosBlue text-white text-xs sm:text-[13px] font-semibold py-3 rounded-2xl shadow-sm";
     }
 
-    // 3. FAQ Accordion Logic
+    // 4. Smooth FAQ Accordion
     function toggleFaq(btn) {
-      const answer = btn.nextElementSibling;
-      const icon = btn.querySelector(".faq-icon");
-      const isHidden = answer.classList.contains("hidden");
-      answer.classList.toggle("hidden");
-      icon.textContent = isHidden ? "−" : "+";
+      btn.closest(".faq-item").classList.toggle("open");
     }
 
-   // 4. Google Sheets Auto-Save + WhatsApp Confirmation
-    const sheetURL = "https://script.google.com/macros/s/AKfycbzLOt_Q-yHyBiks4fOT-jovFcy1vMkRhh6lFBKi1jQjpvR6qCmDsayZiLqLkxgJs2KP/exec";
+    // 5. Lightweight GPU Scroll Reveal
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("visible");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
 
+    // 6. Google Sheet Auto-Save + WhatsApp Confirmation
     document.getElementById("bookingForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("patientName").value.trim();
@@ -409,7 +800,6 @@
       const concern = document.getElementById("patientConcern").value;
       const submitBtn = this.querySelector('button[type="submit"]');
 
-      // 1) Lead ko automatically Google Sheet mein save karo
       const leadData = new URLSearchParams({
         name: name,
         date: date,
@@ -419,74 +809,31 @@
 
       fetch(`${sheetURL}?${leadData.toString()}`, { mode: "no-cors" });
 
-      // 2) Button par confirmation dikhao aur WhatsApp kholo
-      submitBtn.textContent = "✅ Slot Saved! Opening WhatsApp...";
+      submitBtn.textContent = "Slot Saved • Opening WhatsApp...";
       const msg = `Namaste Smile Dental Clinic! Mujhe appointment book karna hai:\n• Patient: ${name}\n• Date: ${date}\n• Time Slot: ${selectedSlot}\n• Concern: ${concern}`;
       window.open(`https://wa.me/${clinicPhone}?text=${encodeURIComponent(msg)}`, "_blank");
 
       setTimeout(() => {
-        submitBtn.textContent = "Confirm Slot on WhatsApp →";
+        submitBtn.textContent = "Confirm Slot on WhatsApp";
         document.getElementById("bookingForm").reset();
         dateInput.value = yyyyMmDd;
       }, 2500);
     });
-  </script>
 
-
-<!-- 8. REAL GEMINI AI RECEPTIONIST WIDGET -->
-  <div class="fixed bottom-20 md:bottom-5 right-4 sm:right-5 z-50">
-    <!-- Chat Window -->
-    <div id="clinicAiBox" class="hidden mb-3 w-80 sm:w-96 bg-white border border-slate-200 rounded-2xl shadow-2xl overflow-hidden">
-      <div class="bg-teal-950 text-white px-4 py-3.5 flex items-center justify-between">
-        <div>
-          <p class="text-sm font-bold flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Smile Dental AI Desk
-          </p>
-          <p class="text-[11px] text-teal-200">24/7 Instant Patient Assistant</p>
-        </div>
-        <button type="button" onclick="toggleClinicChat()" class="text-teal-200 hover:text-white text-lg leading-none">✕</button>
-      </div>
-
-      <div id="clinicChatMessages" class="p-4 h-64 overflow-y-auto space-y-3 text-xs bg-[#FAF9F6]">
-        <div class="bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none shadow-sm leading-relaxed">
-          Namaste! Main Smile Dental Clinic ki AI Receptionist hoon. Treatment fees, timings, painless root canal ya appointment ke baare mein kuch bhi poochiye!
-        </div>
-      </div>
-
-      <!-- Quick Questions -->
-      <div class="px-3 py-2 bg-white border-t border-slate-100 flex gap-1.5 overflow-x-auto">
-        <button type="button" onclick="sendClinicQuestion('Root canal ka kharcha kitna hai?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">RCT Fees?</button>
-        <button type="button" onclick="sendClinicQuestion('Clinic kab khula rehta hai?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">Timings?</button>
-        <button type="button" onclick="sendClinicQuestion('Kya braces par EMI milegi?')" class="whitespace-nowrap text-[11px] bg-teal-50 hover:bg-teal-100 text-teal-800 font-semibold px-3 py-1.5 rounded-full">EMI Options?</button>
-      </div>
-
-      <form id="clinicChatForm" class="p-3 bg-white border-t border-slate-200 flex gap-2">
-        <input id="clinicChatInput" type="text" placeholder="Apna sawal likhein..."
-          class="flex-1 bg-slate-50 border border-slate-300 rounded-xl px-3 py-2 text-xs text-slate-900 outline-none focus:border-teal-700 focus:bg-white" />
-        <button id="clinicSendBtn" type="submit" class="bg-teal-800 text-white font-bold text-xs px-4 py-2 rounded-xl hover:bg-teal-900 transition">
-          Send
-        </button>
-      </form>
-    </div>
-
-    <!-- Floating Toggle Button -->
-    <button type="button" onclick="toggleClinicChat()"
-      class="ml-auto flex items-center gap-2 bg-teal-800 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-full shadow-xl hover:bg-teal-900 transition border border-teal-700">
-      <span>💬</span> Ask AI Receptionist
-    </button>
-  </div>
-
-  <script>
+    // 7. iMessage-Style Live Gemini AI Receptionist
     function toggleClinicChat() {
-      document.getElementById("clinicAiBox").classList.toggle("hidden");
+      const box = document.getElementById("clinicAiBox");
+      const isClosed = box.classList.contains("chat-closed");
+      box.classList.toggle("chat-closed", !isClosed);
+      box.classList.toggle("chat-open", isClosed);
     }
 
     function appendClinicMsg(text, isUser) {
       const box = document.getElementById("clinicChatMessages");
       const div = document.createElement("div");
       div.className = isUser
-        ? "bg-teal-800 text-white font-medium p-3 rounded-2xl rounded-tr-none ml-8 leading-relaxed"
-        : "bg-white border border-slate-200 text-slate-700 p-3 rounded-2xl rounded-tl-none mr-6 shadow-sm leading-relaxed";
+        ? "bg-iosBlue text-white px-3.5 py-2.5 rounded-2xl rounded-tr-md ml-auto max-w-[85%] leading-relaxed"
+        : "bg-iosBg text-iosInk px-3.5 py-2.5 rounded-2xl rounded-tl-md max-w-[88%] leading-relaxed";
       div.textContent = text;
       box.appendChild(div);
       box.scrollTop = box.scrollHeight;
@@ -499,7 +846,6 @@
 
       const sendBtn = document.getElementById("clinicSendBtn");
       appendClinicMsg(text, true);
-
       const loadingBubble = appendClinicMsg("Typing...", false);
       sendBtn.disabled = true;
       sendBtn.textContent = "...";
@@ -511,14 +857,11 @@
           body: JSON.stringify({ message: text })
         });
         const data = await res.json();
-
-        if (!res.ok) {
-          loadingBubble.textContent = data.error || "Abhi AI server connect nahi hua. Kripya Book Slot form se appointment book karein.";
-        } else {
-          loadingBubble.textContent = data.reply;
-        }
+        loadingBubble.textContent = res.ok
+          ? data.reply
+          : (data.error || "Abhi AI server connect nahi hua. Kripya neeche Book Visit form se slot confirm karein.");
       } catch (err) {
-        loadingBubble.textContent = "Network error — live Vercel link par try karein ya WhatsApp slot book karein.";
+        loadingBubble.textContent = "AI live Vercel link par chalega — ya aap neeche WhatsApp se slot book kar sakte hain.";
       } finally {
         sendBtn.disabled = false;
         sendBtn.textContent = "Send";
